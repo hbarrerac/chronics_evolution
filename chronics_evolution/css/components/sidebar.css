@@ -1,0 +1,71 @@
+/* css/components/sidebar.css */
+.user-info {
+    text-align: center;
+    padding: 0 var(--spacing-md);
+    margin-bottom: var(--spacing-xl);
+}
+
+.user-info h3 {
+    font-size: var(--font-size-lg);
+    margin-bottom: var(--spacing-xs);
+    color: #ecf0f1;
+    font-weight: 600;
+}
+
+.user-role {
+    background: var(--primary-color);
+    padding: var(--spacing-xs) var(--spacing-sm);
+    border-radius: 12px;
+    font-size: var(--font-size-xs);
+    font-weight: 500;
+    margin: var(--spacing-xs) 0;
+    display: inline-block;
+}
+
+.user-email {
+    font-size: var(--font-size-xs);
+    color: #bdc3c7;
+    margin: var(--spacing-xs) 0;
+}
+
+.sidebar ul {
+    list-style: none;
+    width: 100%;
+    padding: 0 var(--spacing-md);
+}
+
+.sidebar ul li {
+    margin-bottom: var(--spacing-sm);
+}
+
+.sidebar ul li a {
+    display: block;
+    color: #ecf0f1;
+    text-decoration: none;
+    padding: var(--spacing-md) var(--spacing-md);
+    border-radius: var(--border-radius-md);
+    font-size: var(--font-size-sm);
+    font-weight: 500;
+    transition: all var(--transition-normal);
+    text-align: center;
+}
+
+.sidebar ul li a:hover {
+    background: rgba(52, 152, 219, 0.3);
+    transform: translateX(5px);
+}
+
+.sidebar ul li a.nav-active {
+    background: var(--primary-color);
+    box-shadow: 0 2px 8px rgba(52, 152, 219, 0.3);
+}
+
+.sidebar ul li a.logout-btn {
+    background: var(--danger-color);
+    margin-top: var(--spacing-xl);
+}
+
+.sidebar ul li a.logout-btn:hover {
+    background: #c0392b;
+    transform: translateX(5px);
+}

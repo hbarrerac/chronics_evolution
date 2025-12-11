@@ -1,0 +1,269 @@
+/* css/components/bitacora.css */
+.historia-bitacora {
+    flex: 1;
+    background: rgba(255, 255, 255, 0.9);
+    padding: var(--spacing-xl);
+    border-radius: var(--border-radius-md) 0 0 0;
+    box-shadow: var(--shadow-sm);
+    margin: 0 var(--spacing-md) var(--spacing-md) var(--spacing-md);
+    border: 1px solid var(--gray);
+    overflow: auto;
+}
+
+.historia-bitacora h3 {
+    margin-bottom: var(--spacing-xl);
+    color: var(--secondary-color);
+    font-size: var(--font-size-lg);
+    font-weight: 600;
+    text-align: center;
+    width: 100%;
+    padding-bottom: var(--spacing-md);
+    border-bottom: 2px solid var(--primary-color);
+}
+
+/* Contenedor principal de la bitácora */
+.bitacora-container {
+    width: 100%;
+    max-width: 100%;
+}
+
+/* Encabezado de la bitácora */
+.bitacora-header {
+    background: linear-gradient(135deg, #0275d8, #025aa5);
+    color: var(--white);
+    padding: var(--spacing-md);
+    border-radius: var(--border-radius-md) var(--border-radius-md) 0 0;
+    margin-bottom: 0;
+}
+
+.bitacora-header h4 {
+    margin: 0;
+    font-size: var(--font-size-lg);
+    font-weight: bold;
+}
+
+/* Lista de registros de bitácora */
+.bitacora-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    border: 1px solid var(--gray);
+    border-radius: 0 0 var(--border-radius-md) var(--border-radius-md);
+    overflow: hidden;
+}
+
+.bitacora-item {
+    padding: 0;
+    border-bottom: 1px solid var(--gray);
+    background: var(--white);
+}
+
+.bitacora-item:last-child {
+    border-bottom: none;
+}
+
+.bitacora-date {
+    background: var(--light-gray);
+    padding: var(--spacing-md) var(--spacing-md);
+    font-weight: bold;
+    color: #0275d8;
+    border-bottom: 1px solid var(--gray);
+    font-size: var(--font-size-sm);
+}
+
+.bitacora-date:before {
+    content: "📅 ";
+    margin-right: var(--spacing-xs);
+}
+
+/* Contenido del registro */
+.bitacora-content {
+    padding: var(--spacing-md);
+}
+
+.bitacora-user {
+    font-weight: bold;
+    color: var(--black);
+    margin-bottom: var(--spacing-sm);
+    font-size: var(--font-size-sm);
+}
+
+.bitacora-user:before {
+    content: "👤 ";
+    margin-right: var(--spacing-xs);
+}
+
+.bitacora-action {
+    color: #555;
+    margin-bottom: var(--spacing-sm);
+    font-size: var(--font-size-sm);
+    line-height: 1.4;
+}
+
+.bitacora-comments {
+    white-space: pre-line;
+    line-height: 1.4;
+    margin-top: var(--spacing-xs);
+    padding: var(--spacing-sm);
+    background-color: var(--light-gray);
+    border-left: 3px solid #007bff;
+    border-radius: var(--border-radius-sm);
+}
+
+/* Estado cuando no hay datos */
+.bitacora-empty {
+    text-align: center;
+    padding: var(--spacing-xl) var(--spacing-xl);
+    color: var(--dark-gray);
+    font-style: italic;
+}
+
+.bitacora-empty:before {
+    content: "📝 ";
+    font-size: var(--font-size-xl);
+    display: block;
+    margin-bottom: var(--spacing-md);
+}
+
+/* Evidencias */
+.bitacora-evidence {
+    margin: var(--spacing-sm) 0;
+}
+
+.evidence-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-sm) var(--spacing-md);
+    background: #e3f2fd;
+    color: #0275d8;
+    text-decoration: none;
+    border-radius: var(--border-radius-sm);
+    border: 1px solid #0275d8;
+    font-size: var(--font-size-sm);
+    transition: all var(--transition-normal);
+}
+
+.evidence-link:hover {
+    background: #0275d8;
+    color: var(--white);
+    text-decoration: none;
+}
+
+.evidence-link:before {
+    content: "📎";
+    margin-right: var(--spacing-xs);
+}
+
+/* Estilos específicos para tipos de archivo */
+.evidence-link[href*=".jpg"],
+.evidence-link[href*=".jpeg"], 
+.evidence-link[href*=".png"],
+.evidence-link[href*=".gif"] {
+    background: #e8f5e8;
+    color: var(--success-color);
+    border-color: var(--success-color);
+}
+
+.evidence-link[href*=".jpg"]:hover,
+.evidence-link[href*=".jpeg"]:hover,
+.evidence-link[href*=".png"]:hover,
+.evidence-link[href*=".gif"]:hover {
+    background: var(--success-color);
+    color: var(--white);
+}
+
+/* css/components/bitacora.css - AGREGAR AL FINAL */
+
+/* Sección de título con botón */
+.bitacora-title-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--spacing-xl);
+    padding-bottom: var(--spacing-md);
+    border-bottom: 2px solid var(--primary-color);
+}
+
+.bitacora-title-section h3 {
+    margin-bottom: 0;
+    color: var(--secondary-color);
+    font-size: var(--font-size-lg);
+    font-weight: 600;
+}
+
+/* Botón agregar comentario */
+.add-bitacora-btn {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-sm) var(--spacing-md);
+    background: var(--success-color);
+    color: var(--white);
+    border: none;
+    border-radius: var(--border-radius-sm);
+    font-size: var(--font-size-sm);
+    font-weight: 500;
+    cursor: pointer;
+    transition: all var(--transition-normal);
+}
+
+.add-bitacora-btn:hover {
+    background: #218838;
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
+}
+
+.plus-icon {
+    font-size: var(--font-size-lg);
+    font-weight: bold;
+}
+
+/* css/components/bitacora.css - AGREGAR AL FINAL */
+
+/* Header de bitácora con botón + */
+.bitacora-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(135deg, #0275d8, #025aa5);
+    color: var(--white);
+    padding: var(--spacing-md);
+    border-radius: var(--border-radius-md) var(--border-radius-md) 0 0;
+    margin-bottom: 0;
+}
+
+.bitacora-header h4 {
+    margin: 0;
+    font-size: var(--font-size-lg);
+    font-weight: bold;
+}
+
+/* Botón + para agregar comentario */
+.add-bitacora-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    background: var(--success-color);
+    color: var(--white);
+    border: none;
+    border-radius: 50%;
+    font-size: var(--font-size-xl);
+    font-weight: bold;
+    cursor: pointer;
+    transition: all var(--transition-normal);
+    line-height: 1;
+}
+
+.add-bitacora-btn:hover {
+    background: #218838;
+    transform: scale(1.1);
+    box-shadow: var(--shadow-md);
+}
+
+.plus-icon {
+    display: block;
+    line-height: 1;
+}

@@ -1,0 +1,135 @@
+/* css/components/filters.css */
+.filters input {
+    width: 95%;
+    padding: var(--spacing-sm);
+    font-size: var(--font-size-xs);
+    border: 1px solid var(--gray);
+    border-radius: var(--border-radius-sm);
+    background: var(--light-gray);
+    transition: all var(--transition-fast);
+}
+
+.filters input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 5px rgba(52, 152, 219, 0.3);
+    background: var(--white);
+}
+
+/* Dropdowns */
+.dropdown-filter {
+    position: relative;
+    width: 100%;
+}
+
+.dropdown-filter input {
+    width: 95%;
+    padding: var(--spacing-sm);
+    font-size: var(--font-size-xs);
+    border: 1px solid var(--gray);
+    border-radius: var(--border-radius-sm);
+    color: var(--secondary-color);
+    background: var(--light-gray);
+    box-sizing: border-box;
+    transition: all var(--transition-fast);
+}
+
+.dropdown-filter input:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 5px rgba(52, 152, 219, 0.3);
+    background: var(--white);
+}
+
+.dropdown-options {
+    display: none;
+    position: absolute;
+    top: calc(100% + 2px);
+    left: 0;
+    width: 100%;
+    max-height: 300px;
+    overflow-y: auto; /* ← ÚNICA barra de scroll */
+    background: var(--white);
+    border: 1px solid var(--gray);
+    border-radius: var(--border-radius-md);
+    z-index: var(--z-dropdown);
+    color: var(--secondary-color);
+    box-shadow: var(--shadow-lg);
+    box-sizing: border-box;
+}
+
+/* ELIMINAR el overflow interno */
+.dropdown-options .options-container {
+    /* max-height: 250px; ← ELIMINAR esta línea */
+    /* overflow-y: auto; ← ELIMINAR esta línea */
+}
+
+.dropdown-options .option {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-sm) var(--spacing-md);
+    cursor: pointer;
+    transition: background-color var(--transition-fast);
+    border-bottom: 1px solid var(--light-gray);
+}
+
+.dropdown-options .option:hover {
+    background-color: #e3f2fd;
+}
+
+.dropdown-options .option input[type="checkbox"] {
+    accent-color: var(--primary-color);
+    cursor: pointer;
+}
+
+.dropdown-options label {
+    flex-grow: 1;
+    cursor: pointer;
+    color: var(--secondary-color);
+    font-size: var(--font-size-xs);
+}
+
+.dropdown-buttons {
+    display: flex;
+    justify-content: space-around;
+    padding: var(--spacing-sm);
+    border-top: 1px solid var(--gray);
+    background-color: var(--light-gray);
+}
+
+.dropdown-buttons button {
+    padding: var(--spacing-sm) var(--spacing-md);
+    font-size: var(--font-size-xs);
+    border: 1px solid var(--primary-color);
+    border-radius: var(--border-radius-sm);
+    cursor: pointer;
+    background-color: var(--white);
+    color: var(--primary-color);
+    font-weight: 600;
+    transition: all var(--transition-fast);
+}
+
+.dropdown-buttons button:hover {
+    background-color: var(--primary-color);
+    color: var(--white);
+}
+
+/* Botón limpiar filtros */
+#clear-filters-btn {
+    padding: var(--spacing-sm) var(--spacing-md);
+    background: var(--danger-color);
+    color: var(--white);
+    border: none;
+    border-radius: var(--border-radius-sm);
+    cursor: pointer;
+    font-size: var(--font-size-sm);
+    margin: var(--spacing-md);
+    transition: all var(--transition-fast);
+}
+
+#clear-filters-btn:hover {
+    background: #c0392b;
+    transform: translateY(-2px);
+}
+
+/* ELIMINAR las reglas duplicadas del final */

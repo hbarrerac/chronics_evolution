@@ -1,0 +1,38 @@
+/* css/components/chart.css */
+.historia-grafico {
+    flex: 0 0 30%;
+    background: rgba(255, 255, 255, 0.9);
+    padding: var(--spacing-xl);
+    border-radius: 0 0 0 var(--border-radius-md);
+    box-shadow: var(--shadow-sm);
+    margin: 0 var(--spacing-md) var(--spacing-md) var(--spacing-md);
+    border: 1px solid var(--gray);
+}
+
+.historia-grafico h3 {
+    margin-bottom: var(--spacing-md);
+    color: var(--secondary-color);
+    font-size: var(--font-size-lg);
+    font-weight: 600;
+    text-align: center;
+    width: 100%;
+    padding-bottom: var(--spacing-md);
+    border-bottom: 2px solid var(--primary-color);
+}
+
+.chart-container {
+    width: 100%;
+    height: calc(100% - 50px);
+    position: relative;
+}
+
+.canvas-container {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+#qualityChart {
+    width: 100% !important;
+    height: 100% !important;
+}

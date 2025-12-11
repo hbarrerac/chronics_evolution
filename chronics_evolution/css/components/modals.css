@@ -1,0 +1,294 @@
+/* css/components/modals.css */
+.reclasification-popup {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: var(--z-modal);
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(5px);
+}
+
+.reclasification-popup.active {
+    display: flex;
+}
+
+.popup-content {
+    background: linear-gradient(135deg, var(--white) 0%, var(--light-gray) 100%);
+    padding: var(--spacing-xl);
+    border-radius: var(--border-radius-xl);
+    box-shadow: var(--shadow-xl);
+    width: 90%;
+    max-width: 500px;
+    max-height: 90vh;
+    overflow-y: auto;
+    border: 1px solid var(--gray);
+}
+
+.popup-header {
+    margin-bottom: var(--spacing-xl);
+    padding-bottom: var(--spacing-md);
+    border-bottom: 2px solid var(--primary-color);
+}
+
+.popup-header h3 {
+    margin: 0;
+    color: var(--secondary-color);
+    font-size: var(--font-size-xl);
+    font-weight: 600;
+    text-align: center;
+}
+
+.popup-body {
+    margin-bottom: var(--spacing-xl);
+}
+
+.form-group {
+    margin-bottom: var(--spacing-xl);
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: var(--spacing-sm);
+    font-weight: 600;
+    color: var(--secondary-color);
+    font-size: var(--font-size-sm);
+}
+
+.form-group textarea {
+    width: 100%;
+    padding: var(--spacing-md);
+    border: 1px solid var(--gray);
+    border-radius: var(--border-radius-md);
+    resize: vertical;
+    min-height: 100px;
+    font-family: var(--font-family);
+    font-size: var(--font-size-sm);
+    transition: all var(--transition-fast);
+    background: var(--light-gray);
+}
+
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 8px rgba(52, 152, 219, 0.3);
+    background: var(--white);
+}
+
+.file-upload {
+    border: 2px dashed #bdc3c7;
+    border-radius: var(--border-radius-md);
+    padding: var(--spacing-xl);
+    text-align: center;
+    transition: all var(--transition-normal);
+    background: var(--light-gray);
+}
+
+.file-upload:hover {
+    border-color: var(--primary-color);
+    background: #e3f2fd;
+}
+
+.file-upload input[type="file"] {
+    display: none;
+}
+
+.file-upload-label {
+    display: block;
+    cursor: pointer;
+    color: var(--dark-gray);
+    transition: color var(--transition-normal);
+}
+
+.file-upload-label:hover {
+    color: var(--primary-color);
+}
+
+.file-upload-label i {
+    font-size: var(--font-size-xl);
+    margin-bottom: var(--spacing-sm);
+    display: block;
+}
+
+.file-name {
+    margin-top: var(--spacing-md);
+    font-size: var(--font-size-sm);
+    color: var(--primary-color);
+    word-break: break-all;
+    font-weight: 500;
+}
+
+.popup-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--spacing-md);
+    padding-top: var(--spacing-xl);
+    border-top: 1px solid var(--gray);
+}
+
+.popup-btn {
+    padding: var(--spacing-md) var(--spacing-xl);
+    border: none;
+    border-radius: var(--border-radius-md);
+    cursor: pointer;
+    font-weight: 600;
+    transition: all var(--transition-normal);
+    font-size: var(--font-size-sm);
+    min-width: 100px;
+}
+
+.popup-btn.cancel {
+    background: var(--dark-gray);
+    color: var(--white);
+}
+
+.popup-btn.cancel:hover {
+    background: var(--gray);
+    transform: translateY(-2px);
+}
+
+.popup-btn.save {
+    background: var(--gradient-primary);
+    color: var(--white);
+}
+
+.popup-btn.save:hover {
+    background: linear-gradient(135deg, var(--primary-dark) 0%, #2471a3 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(52, 152, 219, 0.3);
+}
+
+.popup-btn:disabled {
+    background: var(--gray);
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* ========== ESTILOS PARA CAMPOS REQUERIDOS ========== */
+.required-field {
+    color: var(--danger-color);
+    font-weight: bold;
+}
+
+.required-field::after {
+    content: " *";
+    color: var(--danger-color);
+}
+
+/* Estilo para campos requeridos inválidos */
+.form-group textarea:required:invalid,
+.file-upload:has(input:required:invalid) {
+    border-color: var(--danger-color);
+    background: rgba(220, 53, 69, 0.05);
+}
+
+.form-group textarea:required:valid,
+.file-upload:has(input:required:valid) {
+    border-color: var(--success-color);
+    background: rgba(40, 167, 69, 0.05);
+}
+
+/* Estilo visual para indicar campo requerido vacío */
+.form-group textarea:required:placeholder-shown {
+    border-color: var(--danger-color);
+    background: rgba(220, 53, 69, 0.05);
+}
+
+/* Estilo para el estado del archivo requerido */
+.file-upload.required-empty {
+    border-color: var(--danger-color);
+    background: rgba(220, 53, 69, 0.05);
+}
+
+.file-upload.required-valid {
+    border-color: var(--success-color);
+    background: rgba(40, 167, 69, 0.05);
+}
+
+/* Mensaje de error para campos requeridos */
+.required-error {
+    color: var(--danger-color);
+    font-size: var(--font-size-xs);
+    margin-top: var(--spacing-xs);
+    display: none;
+}
+
+.form-group:has(textarea:required:invalid) .required-error,
+.form-group:has(.file-upload.required-empty) .required-error {
+    display: block;
+}
+
+/* Contador de caracteres */
+.char-count {
+    text-align: right;
+    font-size: var(--font-size-xs);
+    color: var(--dark-gray);
+    margin-top: var(--spacing-xs);
+}
+
+.char-count.warning {
+    color: var(--warning-color);
+}
+
+.char-count.error {
+    color: var(--danger-color);
+}
+
+/* Estilos específicos para popups */
+#cambioPopup .popup-content {
+    border-top: 4px solid var(--primary-color);
+}
+
+#cambioPopup.accept .popup-content {
+    border-top-color: var(--success-color);
+}
+
+#cambioPopup.reject .popup-content {
+    border-top-color: var(--danger-color);
+}
+
+/* Estilos para el selector de reclasificación en edición */
+.reclasification-edit {
+    width: 100%;
+    padding: var(--spacing-sm) var(--spacing-md);
+    border: 1px solid var(--gray);
+    border-radius: var(--border-radius-sm);
+    background-color: var(--white);
+    font-size: var(--font-size-sm);
+    font-family: var(--font-family);
+    color: var(--secondary-color);
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23333' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 8px center;
+    background-size: 12px;
+    padding-right: 30px;
+}
+
+.reclasification-edit:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 5px rgba(52, 152, 219, 0.3);
+}
+
+.reclasification-edit:invalid {
+    color: var(--dark-gray);
+}
+
+.reclasification-edit option {
+    padding: var(--spacing-sm);
+    font-size: var(--font-size-sm);
+}
+
+.reclasification-edit option[value=""] {
+    color: var(--dark-gray);
+    font-style: italic;
+}

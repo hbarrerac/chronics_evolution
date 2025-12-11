@@ -1,0 +1,119 @@
+/* css/main.css */
+/* Base */
+@import url('base/variables.css');
+@import url('base/reset.css');
+
+/* Layout */
+@import url('layout/container.css');
+
+/* Components */
+@import url('components/sidebar.css');
+@import url('components/cards.css');
+@import url('components/table.css');
+@import url('components/filters.css');
+@import url('components/chart.css');
+@import url('components/bitacora.css');
+@import url('components/modals.css');
+
+/* Estilos globales adicionales */
+body, html {
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+    background-image: url('../img/bg-textura.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+/* Utilidades */
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.text-left {
+    text-align: left;
+}
+
+.text-right {
+    text-align: right;
+}
+
+.mt-1 { margin-top: var(--spacing-xs); }
+.mt-2 { margin-top: var(--spacing-sm); }
+.mt-3 { margin-top: var(--spacing-md); }
+.mb-1 { margin-bottom: var(--spacing-xs); }
+.mb-2 { margin-bottom: var(--spacing-sm); }
+.mb-3 { margin-bottom: var(--spacing-md); }
+
+.p-1 { padding: var(--spacing-xs); }
+.p-2 { padding: var(--spacing-sm); }
+.p-3 { padding: var(--spacing-md); }
+
+/* Estilos para el menú lateral activo */
+.sidebar ul li a.nav-active {
+    background-color: var(--primary-color);
+    color: var(--white);
+    border-left: 4px solid var(--secondary-color);
+}
+
+.sidebar ul li a:hover {
+    background-color: var(--light-gray);
+    color: var(--primary-color);
+}
+
+.sidebar ul li a {
+    display: block;
+    padding: var(--spacing-md) var(--spacing-lg);
+    color: var(--dark-gray);
+    transition: all var(--transition-normal);
+    border-left: 4px solid transparent;
+}
+
+/* SOLUCIÓN DEFINITIVA - SCROLL CORREGIDO */
+body, html {
+    overflow: hidden !important;
+}
+
+.container {
+    overflow: hidden !important;
+}
+
+.tabla-contenedor {
+    overflow-y: auto !important;
+    height: 100% !important; /* ← IMPORTANTE */
+}
+
+.historia-bitacora {
+    overflow: auto !important;
+    height: 100% !important; /* ← IMPORTANTE */
+}
+
+.dropdown-options .options-container {
+    overflow-y: visible !important;
+    max-height: none !important;
+}
+
+/* GARANTIZAR SCROLL DE TABLA */
+.tabla-contenedor {
+    overflow-y: auto !important;
+    height: 100% !important;
+}
+
+.historia-tabla {
+    height: 100% !important;
+}
+

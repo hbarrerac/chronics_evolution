@@ -1,0 +1,79 @@
+/* css/components/cards.css */
+.totals-cards-container {
+    width: 100%;
+    padding: var(--spacing-md) 0;
+}
+
+.totals-grid {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: var(--spacing-md);
+    justify-content: flex-start;
+    align-items: stretch;
+}
+
+.total-card {
+    background: linear-gradient(135deg, var(--white) 0%, var(--light-gray) 100%);
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--shadow-md);
+    padding: var(--spacing-xl);
+    min-width: 160px;
+    max-width: 200px;
+    flex: 1 1 160px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--gray);
+    transition: all var(--transition-normal);
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+.total-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary-color), var(--success-color));
+}
+
+.total-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
+}
+
+.total-card.active {
+    background: var(--gradient-primary);
+    color: var(--white);
+}
+
+.total-card.active .total-card-value,
+.total-card.active .total-card-label {
+    color: var(--white);
+}
+
+.total-card-content {
+    text-align: center;
+    z-index: 2;
+}
+
+.total-card-value {
+    font-size: var(--font-size-xxl);
+    font-weight: 700;
+    color: var(--secondary-color);
+    margin-bottom: var(--spacing-xs);
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.total-card-label {
+    font-size: var(--font-size-xs);
+    font-weight: 600;
+    color: var(--dark-gray);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}

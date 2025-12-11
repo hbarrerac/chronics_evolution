@@ -1,0 +1,212 @@
+/* css/graph_ppt.css */
+.graph-ppt-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+}
+
+.graph-ppt-modal .popup-content {
+    background: white;
+    border-radius: 8px;
+    width: 90%;
+    max-width: 900px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+}
+
+.graph-ppt-modal .popup-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    border-bottom: 1px solid #eee;
+    background: #f8f9fa;
+    border-radius: 8px 8px 0 0;
+}
+
+.graph-ppt-modal .popup-header h3 {
+    margin: 0;
+    color: #333;
+    font-size: 1.4em;
+}
+
+.graph-ppt-modal .close-btn {
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: #666;
+    padding: 0;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.graph-ppt-modal .close-btn:hover {
+    color: #333;
+    background: #e9ecef;
+    border-radius: 50%;
+}
+
+.graph-ppt-modal .popup-body {
+    padding: 20px;
+}
+
+.graph-ppt-modal .graph-container {
+    padding: 20px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    position: relative;
+}
+
+.graph-ppt-modal .graph-legends {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 15px;
+    padding: 10px;
+    background: #f8f9fa;
+    border-radius: 6px;
+}
+
+.graph-ppt-modal .legend-item {
+    display: flex;
+    align-items: center;
+    margin: 5px 10px;
+    font-size: 14px;
+}
+
+.graph-ppt-modal .legend-color {
+    width: 16px;
+    height: 16px;
+    border-radius: 4px;
+    margin-right: 8px;
+    border: 1px solid #ddd;
+}
+
+.graph-ppt-modal .popup-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 15px 20px;
+    border-top: 1px solid #eee;
+    background: #f8f9fa;
+    border-radius: 0 0 8px 8px;
+}
+
+.graph-ppt-modal .popup-btn {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background-color 0.2s;
+}
+
+.graph-ppt-modal .export-btn {
+    background: #28a745;
+    color: white;
+}
+
+.graph-ppt-modal .export-btn:hover {
+    background: #218838;
+}
+
+.graph-ppt-modal .cancel-btn {
+    background: #6c757d;
+    color: white;
+}
+
+.graph-ppt-modal .cancel-btn:hover {
+    background: #545b62;
+}
+
+/* Agrega esto a tu css/graph_ppt.css */
+.graph-ppt-modal .total-legend {
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+}
+
+.graph-ppt-modal .total-legend .legend-color {
+    border: 2px solid #333 !important;
+    background-color: transparent !important;
+}
+
+/* Agrega esto a css/graph_ppt.css */
+.graph-ppt-modal .popup-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    padding: 15px 20px;
+    border-top: 1px solid #eee;
+    background: #f8f9fa;
+    border-radius: 0 0 8px 8px;
+    flex-wrap: wrap;
+}
+
+.graph-ppt-modal .popup-btn {
+    padding: 8px 12px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+    transition: background-color 0.2s;
+    white-space: nowrap;
+}
+
+.graph-ppt-modal .export-btn {
+    background: #28a745;
+    color: white;
+}
+
+.graph-ppt-modal .export-btn:hover {
+    background: #218838;
+}
+
+.graph-ppt-modal .cancel-btn {
+    background: #6c757d;
+    color: white;
+}
+
+.graph-ppt-modal .cancel-btn:hover {
+    background: #545b62;
+}
+
+
+/* Responsive */
+@media (max-width: 768px) {
+    .graph-ppt-modal .popup-content {
+        width: 95%;
+        margin: 10px;
+    }
+    
+    .graph-ppt-modal .graph-container {
+        padding: 10px;
+    }
+    
+    .graph-ppt-modal .popup-body {
+        padding: 15px;
+    }
+
+    .graph-ppt-modal .popup-footer {
+        justify-content: center;
+    }
+    
+    .graph-ppt-modal .popup-btn {
+        font-size: 11px;
+        padding: 6px 10px;
+    }
+}

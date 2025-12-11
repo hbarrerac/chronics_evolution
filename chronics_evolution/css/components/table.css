@@ -1,0 +1,222 @@
+/* css/components/table.css */
+.tabla-contenedor {
+    width: 100%;
+    max-height: 100%;
+    overflow-y: auto;
+    background: var(--white);
+    border-radius: var(--border-radius-md);
+    box-shadow: var(--shadow-sm);
+    padding: 0;
+    margin: 0;
+    border: none;
+    position: relative;
+}
+
+.historia-tabla table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--white);
+    margin: 0;
+    border-spacing: 0;
+}
+
+/* Encabezados sticky */
+.historia-tabla thead tr:first-child th {
+    background: var(--gradient-primary);
+    color: var(--white);
+    font-weight: 600;
+    position: sticky;
+    top: -1px;
+    z-index: var(--z-sticky);
+    font-size: var(--font-size-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 2px solid var(--primary-dark);
+}
+
+.historia-tabla thead tr.filters th {
+    background-color: var(--light-gray);
+    font-weight: normal;
+    position: sticky;
+    top: 34px;
+    z-index: var(--z-sticky);
+}
+
+.historia-tabla th, 
+.historia-tabla td {
+    padding: var(--spacing-md) var(--spacing-sm);
+    border: 1px solid var(--gray);
+    text-align: center;
+    font-size: var(--font-size-sm);
+}
+
+.historia-tabla tbody tr {
+    transition: background-color var(--transition-fast);
+}
+
+.historia-tabla tbody tr:hover {
+    background-color: var(--light-gray);
+}
+
+.historia-tabla tbody tr.selected {
+    background-color: #e3f2fd !important;
+    border: 2px solid var(--primary-color) !important;
+}
+
+/* Botones de cambio */
+.cambio-buttons {
+    display: flex;
+    gap: 3px;
+    justify-content: center;
+    align-items: center;
+}
+
+.cambio-btn {
+    width: 22px;
+    height: 22px;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: var(--font-size-xs);
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all var(--transition-fast);
+    padding: 0;
+    line-height: 1;
+}
+
+.ok-btn {
+    background: var(--gradient-success);
+    color: var(--white);
+    border: 1px solid var(--success-color);
+}
+
+.ok-btn:hover {
+    background: linear-gradient(135deg, #229954 0%, #27ae60 100%);
+    transform: scale(1.1);
+    box-shadow: 0 2px 8px rgba(39, 174, 96, 0.3);
+}
+
+.x-btn {
+    background: var(--gradient-danger);
+    color: var(--white);
+    border: 1px solid var(--danger-color);
+}
+
+.x-btn:hover {
+    background: linear-gradient(135deg, #a93226 0%, #c0392b 100%);
+    transform: scale(1.1);
+    box-shadow: 0 2px 8px rgba(231, 76, 60, 0.3);
+}
+
+.cambio-btn:disabled {
+    background: var(--dark-gray);
+    border-color: var(--gray);
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+.cambio-cell {
+    padding: var(--spacing-xs) !important;
+    min-width: 60px;
+}
+
+/* Icono de edición */
+.edit-icon {
+    cursor: pointer;
+    color: var(--primary-color);
+    font-weight: bold;
+    transition: all var(--transition-fast);
+    padding: var(--spacing-xs);
+    border-radius: var(--border-radius-sm);
+}
+
+.edit-icon:hover {
+    color: var(--primary-dark);
+    background: rgba(52, 152, 219, 0.1);
+    transform: scale(1.1);
+}
+
+.edit-actions {
+    display: flex;
+    gap: 5px;
+    justify-content: center;
+}
+
+.save-btn, .cancel-btn {
+    width: 25px;
+    height: 25px;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.save-btn {
+    background: #28a745;
+    color: white;
+}
+
+.save-btn:hover {
+    background: #218838;
+    transform: scale(1.1);
+}
+
+.cancel-btn {
+    background: #dc3545;
+    color: white;
+}
+
+.cancel-btn:hover {
+    background: #c82333;
+    transform: scale(1.1);
+}
+
+/* Selector de reclasificación en modo edición */
+.reclasification-edit {
+    width: 100%;
+    padding: var(--spacing-sm) var(--spacing-md);
+    border: 1px solid var(--gray);
+    border-radius: var(--border-radius-sm);
+    background-color: var(--white);
+    font-size: var(--font-size-sm);
+    font-family: var(--font-family);
+    color: var(--secondary-color);
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23333' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 8px center;
+    background-size: 12px;
+    padding-right: 30px;
+}
+
+.reclasification-edit:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 5px rgba(52, 152, 219, 0.3);
+}
+
+.reclasification-edit:invalid {
+    color: var(--dark-gray);
+}
+
+.reclasification-edit option {
+    padding: var(--spacing-sm);
+    font-size: var(--font-size-sm);
+}
+
+.reclasification-edit option[value=""] {
+    color: var(--dark-gray);
+    font-style: italic;
+}
